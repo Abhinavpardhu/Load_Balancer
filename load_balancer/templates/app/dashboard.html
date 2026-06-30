@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Load Balancer Dashboard</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #f4f7fb;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --accent: #2563eb;
+            --accent-soft: #dbeafe;
+            --border: #e5e7eb;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, var(--bg), #e8f0ff);
+            color: var(--text);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 24px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.08);
+            margin-bottom: 20px;
+        }
+
+        h1, h2 {
+            margin-top: 0;
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        ul {
+            padding-left: 20px;
+            color: var(--muted);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: #f9fafb;
+            color: var(--muted);
+        }
+
+        .status {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <span class="pill">Django Load Balancer</span>
+            <h1>Load Balancer Dashboard</h1>
+            <p>Monitor how your simple Round Robin balancer is distributing traffic.</p>
+        </div>
+
+        <div class="card">
+            <h2>Backend Servers</h2>
+            <ul>
+                {% for backend in backends %}
+                    <li><strong>{{ backend.name }}</strong> — {{ backend.url }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>Request Counts</h2>
+            <table>
+                <tr>
+                    <th>Backend</th>
+                    <th>Requests Handled</th>
+                </tr>
+                {% for backend in backends %}
+                    <tr>
+                        <td>{{ backend.name }}</td>
+                        <td>{{ request_counts|get_item:backend.name }}</td>
+                    </tr>
+                {% endfor %}
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>Last Backend Used</h2>
+            <p class="status">{{ last_backend_used }}</p>
+        </div>
+
+        <div class="card">
+            <h2>Quick Links</h2>
+            <p><a href="/">Go to load balancer root</a></p>
+            <p><a href="/admin/">Open Django Admin</a></p>
+        </div>
+    </div>
+</body>
+</html>
